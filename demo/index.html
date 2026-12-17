@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>全文检索</title>
+  <link rel="stylesheet" href="./search.css">
+  <script defer src="./search.js"></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+        <path fill="currentColor" d="M3 7Q13 6 19 11V35Q13 30 3 31ZM37 7Q27 6 21 11V35Q27 30 37 31Z"/>
+        <circle cx="29" cy="9" r="7" fill="var(--accent)" stroke="var(--paper)" stroke-width="2.5"/>
+      </svg>
+      全文检索
+    </h1>
+    <div class="tools">
+      <button id="load" type="button">载入索引</button>
+      <input id="picker" type="file" accept=".json" hidden>
+      <button id="about" type="button">检索原理</button>
+    </div>
+  </header>
+  <main>
+    <form role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+      </svg>
+      <input type="search" id="q" aria-label="搜索标题和正文" maxlength="120" placeholder="搜索标题和正文" autocomplete="off">
+      <button id="submit" type="submit" disabled>搜索</button>
+    </form>
+    <div id="suggestions"></div>
+    <div id="error" role="alert"></div>
+    <section aria-labelledby="status">
+      <div class="heading">
+        <h2 id="status" role="status">正在读取索引…</h2>
+        <span id="order"></span>
+      </div>
+      <div id="results"></div>
+      <nav id="pager" aria-label="结果分页" hidden>
+        <button id="prev" type="button">上一页</button>
+        <span id="page"></span>
+        <button id="next" type="button">下一页</button>
+      </nav>
+    </section>
+  </main>
+  <footer>
+    <a href="https://cskong-ruc.github.io/#projects">← 返回主页</a>
+    <a href="https://github.com/CSKong-ruc/cskong-ruc.github.io/tree/main/projects/search-engine">查看源码 ↗</a>
+  </footer>
+  <dialog aria-labelledby="guide">
+    <h2 id="guide">检索原理</h2>
+    <p id="size"></p>
+    <p>查询和文档使用同一份词典。中文从左到右优先匹配最长词，英文统一小写，再过滤停用词。</p>
+    <p>倒排索引记录每个词出现在哪些文档里。命中任一查询词的文档都会进入候选列表。</p>
+    <p>TF-IDF 会提高文档中常见、整个库里较稀有的词的权重。结果按查询向量与文档向量的余弦相似度降序排列。分数越接近 1，两个向量的方向越接近。</p>
+    <p>可以载入本项目生成的 JSON 文件。文件只在当前浏览器内读取，刷新页面恢复默认索引。</p>
+    <button id="close" type="button">关闭</button>
+  </dialog>
+  <noscript>此页需要启用 JavaScript 才能在浏览器中检索。</noscript>
+</body>
+</html>
