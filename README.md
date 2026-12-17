@@ -4,6 +4,15 @@
 
 [体验网页版](https://cskong-ruc.github.io/projects/search-engine/demo/) · [查看示例文档](sample.json) · [查看测试](test_search.py)
 
+## 获取代码
+
+从[独立仓库](https://github.com/CSKong-ruc/search-engine)克隆项目。下文的命令均在项目根目录执行。
+
+```sh
+git clone https://github.com/CSKong-ruc/search-engine.git
+cd search-engine
+```
+
 ## 快速体验
 
 - **直接离线使用**　用较新的 Chrome、Edge、Firefox 或 Safari 打开 `demo/index.html`，点击「载入索引」，选择同一目录下的 `index.json`。浏览器只在本机读取文件。
